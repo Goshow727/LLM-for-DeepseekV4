@@ -11,7 +11,9 @@ def parse_user_input(text: str) -> tuple[str | None, str]:
     if text.startswith("image:"):
         rest = text[len("image:"):]
         parts = rest.split(" ", 1)
-        image_source = parts[0]
+        image_source = parts[0].strip()
+        if not image_source:
+            return None, text
         message_text = parts[1] if len(parts) == 2 else ""
         return image_source, message_text
     return None, text

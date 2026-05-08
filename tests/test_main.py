@@ -45,3 +45,9 @@ def test_build_content_with_image(tmp_path):
 def test_build_content_propagates_value_error():
     with pytest.raises(ValueError):
         build_content("/nonexistent/image.png", "describe this")
+
+
+def test_parse_image_prefix_empty_source():
+    source, text = parse_user_input("image: some text")
+    assert source is None
+    assert text == "image: some text"
