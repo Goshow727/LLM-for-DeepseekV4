@@ -1,5 +1,6 @@
 import os
 import sys
+sys.stdout.reconfigure(encoding='utf-8')
 from dotenv import load_dotenv
 from openai import APIError
 from memory import Memory
